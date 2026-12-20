@@ -1,9 +1,9 @@
 <script setup></script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-  </p>
+  <main>
+    <RouterView />
+  </main>
 </template>
 
 <style scoped></style>
