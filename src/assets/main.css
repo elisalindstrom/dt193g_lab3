@@ -41,6 +41,23 @@ a:hover {
     text-underline-offset: 2px;
 }
 
+button {
+    align-self: flex-end;
+    cursor: pointer;
+    min-height: 48px;
+    font-size: 16px;
+    padding: 0.5rem 1rem;
+    border: 1px solid #fcfaf8;
+    font-weight: 500;
+    margin-top: auto;
+    border-radius: 6px;
+}
+
+button:hover {
+    background-color: #4E4145;
+    color: #fcfaf8;
+}
+
 #app {
     display: flex;
     flex-direction: column;
