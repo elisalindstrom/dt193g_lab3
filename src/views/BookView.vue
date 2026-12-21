@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import BookList from '@/components/BookList.vue';
+import BookForm from '@/components/BookForm.vue';
 
 const API_URL = 'https://dt193g-lab2-2-l3es.onrender.com/books'
 const books = ref([])
@@ -12,6 +13,22 @@ async function fetchBooks() {
         const response = await fetch(API_URL)
         if (!response.ok) throw new Error('Det gick inte att hämta böcker')
         books.value = await response.json()
+    } catch (err) {
+        error.value = err.message
+    }
+}
+
+// Lägg till en bok
+async function addBook(newBook) {
+    try {
+        const response = await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(newBook)
+        })
+        if (!response.ok) throw new Error('Det gick inte att lägga till boken')
+        const created = await response.json()
+        books.value.push(created)
     } catch (err) {
         error.value = err.message
     }
@@ -34,5 +51,23 @@ onMounted(fetchBooks)
 <template>
     <h1>Böcker</h1>
     <p v-if="error">{{ error }}</p>
-    <BookList :books="books" @delete-book="deleteBook" />
+    <div class="books-layout">
+        <BookForm @add-book="addBook" />
+        <BookList :books="books" @delete-book="deleteBook" />
+    </div>
 </template>
+
+<style scoped>
+.books-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+@media (max-width: 700px) {
+    .books-layout {
+        grid-template-columns: 1fr;
+    }
+}
+</style>

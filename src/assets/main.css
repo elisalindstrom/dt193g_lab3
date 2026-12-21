@@ -42,7 +42,6 @@ a:hover {
 }
 
 button {
-    align-self: flex-end;
     cursor: pointer;
     min-height: 48px;
     font-size: 16px;
