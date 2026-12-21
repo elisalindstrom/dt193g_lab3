@@ -13,8 +13,9 @@ import Footer from './components/Footer.vue';
 
 <style scoped>
 main {
-  max-width: 1000px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 1.5rem;
+  width: 100%;
 }
 </style>
