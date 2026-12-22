@@ -6,6 +6,7 @@ import BookForm from '@/components/BookForm.vue';
 const API_URL = 'https://dt193g-lab2-2-l3es.onrender.com/books'
 const books = ref([])
 const error = ref('')
+const message = ref('')
 
 // Hämta böcker från webbtjänst
 async function fetchBooks() {
@@ -29,6 +30,7 @@ async function addBook(newBook) {
         if (!response.ok) throw new Error('Det gick inte att lägga till boken')
         const created = await response.json()
         books.value.push(created)
+        message.value = `Bok tillagd!`
     } catch (err) {
         error.value = err.message
     }
@@ -40,6 +42,7 @@ async function deleteBook(id) {
         const response = await fetch(`${API_URL}/${id}`, { method: 'DELETE' })
         if (!response.ok) throw new Error('Det gick inte radera boken')
         books.value = books.value.filter((b) => b._id !== id)
+        message.value = `Bok borttagen!`
     } catch (err) {
         error.value = err.message
     }
@@ -50,7 +53,8 @@ onMounted(fetchBooks)
 
 <template>
     <h1>Böcker</h1>
-    <p v-if="error">{{ error }}</p>
+    <p v-if="error" class="error">{{ error }}</p>
+    <p v-if="message" class="success">{{ message }}</p>
     <div class="books-layout">
         <BookForm @add-book="addBook" />
         <BookList :books="books" @delete-book="deleteBook" />
@@ -63,6 +67,16 @@ onMounted(fetchBooks)
     grid-template-columns: 1fr 1fr;
     gap: 2rem;
     align-items: start;
+}
+
+.error {
+    color:  #FFC9C9;
+    font-weight: bold;
+}
+
+.success {
+    color: #B7F0CD;
+    font-weight: bold;
 }
 
 @media (max-width: 700px) {
