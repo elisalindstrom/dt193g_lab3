@@ -6,7 +6,7 @@
         </p>
 
         <p>Vue installerades med npm create vue@latest. För att utveckla webbplatsen som en Single Page Application
-            installerades sedan vue-router</p>
+            installerades sedan vue-router.</p>
 
         <p>Jag tycker Vue verkar ganska smidigt att arbeta i. Det jag gillar är komponentuppdelningen och att varje del
             får sin egen plats. Jag skulle gärna vilja kombinera en applikation med någon av de CSS-ramverken vi lärt

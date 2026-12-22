@@ -89,7 +89,7 @@ form {
     border: 1px solid #fcfaf873;
     box-shadow: 0 4px 12px #00000059;
     border-radius: 6px;
-    gap: 0.4rem;
+    gap: 1rem;
 }
 
 h2 {
@@ -128,5 +128,6 @@ input[type='checkbox'] {
 .error {
     color: #FFC9C9;
     margin-top: 2px;
+    margin-bottom: 0;
 }
 </style>
