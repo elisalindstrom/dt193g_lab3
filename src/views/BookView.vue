@@ -21,12 +21,16 @@ async function fetchBooks() {
 
 // Lägg till en bok
 async function addBook(newBook) {
+    error.value = ''
+    message.value = ''
+
     try {
         const response = await fetch(API_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(newBook)
         })
+        
         if (!response.ok) throw new Error('Det gick inte att lägga till boken')
         const created = await response.json()
         books.value.push(created)

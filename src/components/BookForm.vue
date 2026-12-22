@@ -84,7 +84,6 @@ function handleSubmit() {
 form {
     display: flex;
     flex-direction: column;
-    gap: 0.6rem;
     padding: 1rem;
     border: 1px solid #fcfaf873;
     box-shadow: 0 4px 12px #00000059;
